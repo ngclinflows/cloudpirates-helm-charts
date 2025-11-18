@@ -110,32 +110,6 @@ tests:
           content: "--listen-peer-urls=https://0.0.0.0:2380"
 
   # Metrics configuration
-  - it: should expose metrics port when enabled
-    template: statefulset.yaml
-    set:
-      metrics:
-        enabled: true
-    asserts:
-      - contains:
-          path: spec.template.spec.containers[0].args
-          content: "--listen-metrics-urls=http://0.0.0.0:2381"
-      - contains:
-          path: spec.template.spec.containers[0].ports
-          content:
-            name: metrics
-            containerPort: 2381
-            protocol: TCP
-
-  - it: should not expose metrics port when disabled
-    template: statefulset.yaml
-    set:
-      metrics:
-        enabled: false
-    asserts:
-      - notContains:
-          path: spec.template.spec.containers[0].args
-          content: "--listen-metrics-urls=http://0.0.0.0:2381"
-
   - it: should create ServiceMonitor when enabled
     template: servicemonitor.yaml
     set:

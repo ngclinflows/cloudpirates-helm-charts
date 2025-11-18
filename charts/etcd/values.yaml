@@ -89,6 +89,8 @@ config:
   listenPeerIp: 0.0.0.0
   ## @param config.listenClientIp IP address to listen on for client traffic (default 0.0.0.0)
   listenClientIp: 0.0.0.0
+  ## @param config.listenMetricsIp IP address to listen on for metrics and health traffic (default 0.0.0.0)
+  listenMetricsIp: 0.0.0.0
 
 ## @section Persistence
 persistence:

@@ -60,6 +60,9 @@
                 "listenPeerIp": {
                     "type": "string"
                 },
+                "listenMetricsIp": {
+                    "type": "string"
+                },
                 "logLevel": {
                     "type": "string"
                 },
